@@ -19,7 +19,9 @@ export default function AdminSettingsPage() {
   };
 
   useEffect(() => {
-    fetchSettings();
+    // The helper updates state only after awaiting the Supabase response.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void fetchSettings();
   }, []);
 
   const updateSetting = (type: string, patch: Partial<SettingsForm>) => {

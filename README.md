@@ -1,6 +1,6 @@
 # Modern Homes
 
-An e-commerce application for sanitary ware, built with Next.js 14, Supabase and Cloudinary. It includes a product catalog, customer authentication, cart and administrative routes.
+An e-commerce application for sanitary ware, built with Next.js 16, Supabase and Cloudinary. It includes a product catalog, customer authentication, cart and administrative routes.
 
 [View website](https://modern-homes-sage.vercel.app)
 
@@ -20,12 +20,14 @@ An e-commerce application for sanitary ware, built with Next.js 14, Supabase and
 update profiles set role = 'admin' where email = 'your@email.com';
 ```
 
-4. Install and run:
+4. With Node.js 22.18+ (22.x) or 24.x installed, use the committed npm lockfile:
 
 ```bash
-pnpm install
-pnpm dev
+npm ci
+npm run dev
 ```
+
+Run `npm run lint`, `npm test`, `npm run build`, and `npm audit --omit=dev` before deploying. The production build can be checked with placeholder public configuration; live auth, commerce, and image upload require a separate test Supabase/Cloudinary environment. Configure your own Supabase project and Cloudinary settings; do not commit real credentials.
 
 ## Deploy (Vercel)
 
@@ -35,4 +37,4 @@ pnpm dev
 
 ## Stack
 
-Next.js 14 · TypeScript · Tailwind · Supabase · Cloudinary · Zustand · Framer Motion
+Next.js 16 · TypeScript · Tailwind · Supabase · Cloudinary · Zustand · Framer Motion

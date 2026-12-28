@@ -6,18 +6,19 @@ const supabaseKey =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-export const createClient = (cookieStore: Awaited<ReturnType<typeof cookies>> = cookies()) =>
-  createServerClient(supabaseUrl!, supabaseKey!, {
+export const createClient = async (cookieStore?: Awaited<ReturnType<typeof cookies>>) => {
+  const store = cookieStore ?? await cookies();
+  return createServerClient(supabaseUrl!, supabaseKey!, {
     cookies: {
       getAll() {
-        return cookieStore.getAll();
+        return store.getAll();
       },
       setAll(
         cookiesToSet: { name: string; value: string; options?: Record<string, unknown> }[],
       ) {
         try {
           cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options),
+            store.set(name, value, options),
           );
         } catch {
           // The `setAll` method was called from a Server Component.
@@ -27,3 +28,4 @@ export const createClient = (cookieStore: Awaited<ReturnType<typeof cookies>> = 
       },
     },
   });
+};

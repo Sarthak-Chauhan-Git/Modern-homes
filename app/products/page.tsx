@@ -17,39 +17,41 @@ export const metadata = {
 };
 
 interface ProductsPageProps {
-  searchParams: { [key: string]: string | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-  const supabase = createClient();
-  const page = parseInt(searchParams.page || "1", 10);
+  const raw = await searchParams;
+  const filters = Object.fromEntries(Object.entries(raw).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]));
+  const supabase = await createClient();
+  const page = parseInt(filters.page || "1", 10);
   const itemsPerPage = 24;
 
   let query = supabase.from("products").select("*", { count: "exact" });
 
-  if (searchParams.category) {
+  if (filters.category) {
     const selectedCategory = CATEGORY_TILES.find(
-      (cat) => cat.slug === searchParams.category,
+      (cat) => cat.slug === filters.category,
     );
-    query = query.eq("category", selectedCategory?.name || searchParams.category);
+    query = query.eq("category", selectedCategory?.name || filters.category);
   }
-  if (searchParams.sub_category) {
-    query = query.eq("sub_category", searchParams.sub_category);
+  if (filters.sub_category) {
+    query = query.eq("sub_category", filters.sub_category);
   }
-  if (searchParams.search) {
-    query = query.or(`name.ilike.%${searchParams.search}%,code.ilike.%${searchParams.search}%`);
+  if (filters.search) {
+    query = query.or(`name.ilike.%${filters.search}%,code.ilike.%${filters.search}%`);
   }
-  if (searchParams.min_price) {
-    query = query.gte("price_retail", searchParams.min_price);
+  if (filters.min_price) {
+    query = query.gte("price_retail", filters.min_price);
   }
-  if (searchParams.max_price) {
-    query = query.lte("price_retail", searchParams.max_price);
+  if (filters.max_price) {
+    query = query.lte("price_retail", filters.max_price);
   }
-  if (searchParams.in_stock === "true") {
+  if (filters.in_stock === "true") {
     query = query.eq("in_stock", true);
   }
 
-  const sort = searchParams.sort || "newest";
+  const sort = filters.sort || "newest";
   if (sort === "price_asc") {
     query = query.order("price_retail", { ascending: true });
   } else if (sort === "price_desc") {

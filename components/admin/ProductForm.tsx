@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { CldUploadWidget } from "next-cloudinary";
 import { Upload, X } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import toast from "react-hot-toast";
@@ -58,10 +58,10 @@ export function ProductForm({ initialData, onSubmit }: ProductFormProps) {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     formState: { errors },
-  } = useForm<ProductFormData>({
+  } = useForm<z.input<typeof productSchema>, unknown, z.output<typeof productSchema>>({
     resolver: zodResolver(productSchema),
     defaultValues: {
       code: initialData?.code || "",
@@ -78,10 +78,10 @@ export function ProductForm({ initialData, onSubmit }: ProductFormProps) {
     },
   });
 
-  const category = watch("category");
+  const category = useWatch({ control, name: "category", defaultValue: initialData?.category || "" });
   const subCategories = useMemo(() => SUB_CATEGORIES[category] || [], [category]);
 
-  const submit = async (data: ProductFormData) => {
+  const submit = async (data: z.output<typeof productSchema>) => {
     setSaving(true);
     try {
       const specs = Object.fromEntries(specRows.filter((row) => row.key.trim()).map((row) => [row.key.trim(), row.value.trim()]));

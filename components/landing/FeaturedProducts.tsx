@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { FeaturedProductCard } from './FeaturedProductCard';
 
 export async function FeaturedProducts() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: products } = await supabase
     .from('products')
     .select('*')

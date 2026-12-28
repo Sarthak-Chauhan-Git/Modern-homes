@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { ChevronDown, Menu, ShoppingCart, X } from "lucide-react";
 import { useCartStore } from "@/lib/store/cartStore";
@@ -10,6 +10,10 @@ import { cn } from "@/lib/utils/cn";
 import { CATEGORY_TILES } from "@/lib/constants/categories";
 import { getOptimizedUrl } from "@/lib/utils/cloudinary";
 import { createClient } from "@/lib/supabase/client";
+
+const subscribeToHydration = () => () => {};
+const isClient = () => true;
+const isServer = () => false;
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -25,13 +29,12 @@ export function Navbar() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showCategories, setShowCategories] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribeToHydration, isClient, isServer);
   const [accountLabel, setAccountLabel] = useState<string | null>(null);
   const totalItems = useCartStore((s) => s.totalItems());
   const openCart = useCartStore((s) => s.openCart);
 
   useEffect(() => {
-    setMounted(true);
     const supabase = createClient();
 
     supabase.auth.getUser().then(({ data: { user } }) => {
@@ -51,6 +54,8 @@ export function Navbar() {
   const logout = async () => {
     await createClient().auth.signOut();
     setAccountLabel(null);
+    // Intentionally reload after sign-out to discard any stale client state.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.href = "/";
   };
 

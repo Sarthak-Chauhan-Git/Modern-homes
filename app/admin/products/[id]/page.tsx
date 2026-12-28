@@ -5,9 +5,10 @@ import { Product } from "@/types";
 
 export const generateMetadata = async () => ({ title: "Edit Product | Admin | Modern Homes" });
 
-export default async function EditProductPage({ params }: { params: { id: string } }) {
-  const supabase = createClient();
-  const { data: product } = await supabase.from("products").select("*").eq("id", params.id).single();
+export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const supabase = await createClient();
+  const { data: product } = await supabase.from("products").select("*").eq("id", id).single();
   if (!product) notFound();
 
   return <EditProductClient product={product as Product} />;

@@ -9,6 +9,7 @@ import { z } from "zod";
 import toast from "react-hot-toast";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
+import { safeInternalRedirect } from "@/lib/utils/safeRedirect";
 const schema = z.object({
   email: z.string().email("Enter a valid email"),
   password: z.string().min(6, "Password must be at least 6 characters"),
@@ -57,7 +58,7 @@ function LoginForm() {
     const firstName = fullName?.split(" ")[0];
     const greetName = firstName || fullName || fallback;
     toast.success(greetName ? `Welcome back, ${greetName}!` : "Welcome back!");
-    const redirect = searchParams.get("redirect") || "/";
+    const redirect = safeInternalRedirect(searchParams.get("redirect"));
     router.push(redirect);
     router.refresh();
   };
