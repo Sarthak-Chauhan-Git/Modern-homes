@@ -1,6 +1,8 @@
 # Modern Homes
 
-Premium sanitary ware e-commerce platform built with Next.js 14, Supabase, and Cloudinary.
+An e-commerce application for sanitary ware, built with Next.js 14, Supabase and Cloudinary. It includes a product catalog, customer authentication, cart and administrative routes.
+
+[View website](https://modern-homes-sage.vercel.app)
 
 ## Setup
 
@@ -27,7 +29,7 @@ pnpm dev
 
 ## Deploy (Vercel)
 
-- Connect GitHub repo `Taksh-Studio/Modern-homes`
+- Connect this repository (`Sarthak-Chauhan-Git/Modern-homes`)
 - Set all env vars from `.env.example`
 - Add Supabase redirect URL: `https://your-domain.com/api/auth/callback`
 
