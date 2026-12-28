@@ -24,7 +24,9 @@ export default function AdminProductsPage() {
   };
 
   useEffect(() => {
-    fetchProducts();
+    // The helper updates state only after awaiting the Supabase response.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void fetchProducts();
   }, []);
 
   const filtered = useMemo(() => {

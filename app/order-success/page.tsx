@@ -19,7 +19,6 @@ function OrderSuccessContent() {
 
   useEffect(() => {
     if (!orderId) {
-      setLoading(false);
       return;
     }
 
@@ -35,7 +34,7 @@ function OrderSuccessContent() {
       });
   }, [orderId]);
 
-  if (loading) {
+  if (loading && orderId) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
         <Spinner size={40} />

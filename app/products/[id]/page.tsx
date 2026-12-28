@@ -6,12 +6,13 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { Badge } from "@/components/ui/Badge";
 import { Product } from "@/types";
 
-export async function generateMetadata({ params }: { params: { id: string } }) {
-  const supabase = createClient();
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const supabase = await createClient();
   const { data: product } = await supabase
     .from("products")
     .select("name, code, category, description")
-    .eq("id", params.id)
+    .eq("id", id)
     .single();
 
   if (!product) {
@@ -28,8 +29,9 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   };
 }
 
-export default async function ProductDetailPage({ params }: { params: { id: string } }) {
-  const supabase = createClient();
+export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   
   let role = "retail";
@@ -38,7 +40,7 @@ export default async function ProductDetailPage({ params }: { params: { id: stri
     if (profile) role = profile.role;
   }
 
-  const { data: product, error } = await supabase.from("products").select("*").eq("id", params.id).single();
+  const { data: product, error } = await supabase.from("products").select("*").eq("id", id).single();
 
   if (error || !product) {
     notFound();

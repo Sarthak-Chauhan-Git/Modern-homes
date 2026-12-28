@@ -6,7 +6,7 @@ import { OrdersTable } from "@/components/admin/OrdersTable";
 export const metadata = { title: "Dashboard | Admin | Modern Homes" };
 
 export default async function AdminDashboard() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const startOfMonth = new Date();
   startOfMonth.setDate(1);
   startOfMonth.setHours(0, 0, 0, 0);

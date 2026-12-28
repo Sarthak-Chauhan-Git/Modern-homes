@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Search, X, Filter } from "lucide-react";
 import { CATEGORY_TILES, SUB_CATEGORIES } from "@/lib/constants/categories";
@@ -23,12 +23,14 @@ export function FilterSidebar() {
   const inStock = searchParams.get("in_stock") === "true";
   const sort = searchParams.get("sort") || "newest";
 
-  useEffect(() => {
+  const [lastQueryString, setLastQueryString] = useState(currentQueryString);
+  if (lastQueryString !== currentQueryString) {
+    setLastQueryString(currentQueryString);
     const params = new URLSearchParams(currentQueryString);
     setSearch(params.get("search") || "");
     setMinPriceInput(params.get("min_price") || "");
     setMaxPriceInput(params.get("max_price") || "");
-  }, [currentQueryString]);
+  }
 
   const updateFilters = useCallback(
     (updates: Record<string, string | null>) => {

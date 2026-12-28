@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
@@ -65,7 +65,7 @@ export function CheckoutForm({
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -75,7 +75,7 @@ export function CheckoutForm({
     },
   });
 
-  const sameBilling = watch("same_billing");
+  const sameBilling = useWatch({ control, name: "same_billing", defaultValue: true });
 
   const onSubmit = async (data: FormData) => {
     const supabase = createClient();
